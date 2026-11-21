@@ -18,6 +18,7 @@ services:
 
   app:
     build: .
+    user: "${VDV_APP_UID:-1000}:${VDV_APP_GID:-1000}"
     restart: unless-stopped
     depends_on:
       db:
@@ -31,12 +32,20 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Définissez JWT_SECRET (voir .env.example)}
       EMAIL_HASH_SECRET: ${EMAIL_HASH_SECRET:?Définissez EMAIL_HASH_SECRET (voir .env.example)}
       DATABASE_URL: postgres://vote:${POSTGRES_PASSWORD}@db:5432/vote_de_valeur
+      SMTP_INFISICAL_FILE: ${SMTP_INFISICAL_FILE:-}
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
       SMTP_USER: ${SMTP_USER:-}
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-Vote de valeur <noreply@example.com>}
       SMTP_DEV_MODE: ${SMTP_DEV_MODE:-true}
+    volumes:
+      - type: bind
+        source: ${SMTP_INFISICAL_FILE:-/dev/null}
+        target: /var/lib/vdv-smtp/consumer.json
+        read_only: true
+        bind:
+          create_host_path: false
     ports:
       - "${APP_PORT:-3000}:3000"
 

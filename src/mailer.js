@@ -8,6 +8,7 @@ if (!DEV_MODE) {
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT || 587),
     secure: Number(process.env.SMTP_PORT) === 465,
+    requireTLS: process.env.SMTP_HOST === 'email-smtp.eu-west-3.amazonaws.com',
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASSWORD,

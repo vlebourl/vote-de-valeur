@@ -18,4 +18,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD wget -qO- "http://127.0.0.1:${PORT:-3000}/healthz" >/dev/null || exit 1
 
 # Applique les migrations puis démarre le serveur.
-CMD ["sh", "-c", "node src/migrate.js && exec node src/server.js"]
+CMD ["sh", "-c", "node src/migrate.js && exec node --import ./src/smtp-infisical.js src/server.js"]
